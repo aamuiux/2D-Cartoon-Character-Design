@@ -1,0 +1,299 @@
+{
+  "_about": "Machine-readable cast list for the Golpo Flicks cartoon channel. Human-readable version: CHARACTERS.md. Rules and how to use: AGENTS.md. Fields set to null are NOT decided yet: ask the channel owner, do not invent. 'typicalRole' is the usual job of this person in a Bengali joint-family story. It is a starting suggestion made while designing, NOT a decision by the channel owner: personalities, names and plots are still open (null).",
+  "channel": "Golpo Flicks",
+  "language": "Bengali (bn-BD)",
+  "style": "2D cartoon with a soft 3D feel: flat characters with thick outline and very soft shading, placed in painted 3D-looking rooms",
+  "status": "concept stage (v3), not final",
+  "renderIds": {
+    "who": [
+      "husband",
+      "wife",
+      "fatherInLaw",
+      "motherInLaw",
+      "debor",
+      "nonod",
+      "boy",
+      "girl",
+      "baby",
+      "wifeFather",
+      "wifeMother",
+      "neighborUncle",
+      "neighborAunty"
+    ],
+    "expr": [
+      "neutral",
+      "smile",
+      "laugh",
+      "sad",
+      "teary",
+      "cry",
+      "angry",
+      "surprised",
+      "worried"
+    ],
+    "pose": [
+      "stand",
+      "sit",
+      "floor"
+    ],
+    "seatArms": [
+      "side",
+      "front"
+    ],
+    "crop": [
+      "full",
+      "head"
+    ],
+    "skin": [
+      "warm"
+    ]
+  },
+  "families": {
+    "household": "One medium-sized joint family living in one house: grandparents, the couple, the husband's younger brother and sister, and the children.",
+    "visitors": "The wife's parents and the neighbours appear in the house or nearby but do not live there."
+  },
+  "characters": [
+    {
+      "id": "fatherInLaw",
+      "nameBn": "শ্বশুর",
+      "nameEn": "Father-in-law (the husband's father; grandfather of the children)",
+      "group": "household",
+      "gender": "male",
+      "age": "elder",
+      "typicalRole": "Head of the household. The elder whose word settles family matters; the source of advice and rules.",
+      "appearance": "White panjabi, grey hair, round glasses, short white beard, forehead lines.",
+      "mainColour": "#F2EEE6",
+      "hairColour": "#A6A29E",
+      "bodyWidth": 1.22,
+      "culturalMarkers": [
+        "white beard",
+        "panjabi"
+      ],
+      "personality": null,
+      "voice": null,
+      "name": null
+    },
+    {
+      "id": "motherInLaw",
+      "nameBn": "শাশুড়ি",
+      "nameEn": "Mother-in-law (the husband's mother; grandmother of the children)",
+      "group": "household",
+      "gender": "female",
+      "age": "elder",
+      "typicalRole": "Senior woman of the household. The classic mother-in-law figure for family drama and household routine.",
+      "appearance": "Purple saree with the aanchal (saree end) pulled over the head with a golden border, grey hair, glasses.",
+      "mainColour": "#7E3B86",
+      "hairColour": "#A8A4A0",
+      "bodyWidth": 1.22,
+      "culturalMarkers": [
+        "saree aanchal over the head"
+      ],
+      "personality": null,
+      "voice": null,
+      "name": null
+    },
+    {
+      "id": "husband",
+      "nameBn": "স্বামী",
+      "nameEn": "Husband (the son of the house)",
+      "group": "household",
+      "gender": "male",
+      "age": "adult",
+      "typicalRole": "One half of the central couple. The son of the house, standing between his parents and his wife.",
+      "appearance": "Orange panjabi, short black hair, faint stubble shadow.",
+      "mainColour": "#E8702A",
+      "hairColour": "#161211",
+      "bodyWidth": 1.12,
+      "culturalMarkers": [
+        "panjabi"
+      ],
+      "personality": null,
+      "voice": null,
+      "name": null
+    },
+    {
+      "id": "wife",
+      "nameBn": "স্ত্রী (বউ)",
+      "nameEn": "Wife (the daughter-in-law of the house)",
+      "group": "household",
+      "gender": "female",
+      "age": "adult",
+      "typicalRole": "One half of the central couple. The bou of the joint family; most family-drama situations touch her.",
+      "appearance": "Teal kameez, cream orna (scarf), long braid, small earrings.",
+      "mainColour": "#2A9A8E",
+      "hairColour": "#161211",
+      "bodyWidth": 1.12,
+      "culturalMarkers": [
+        "salwar kameez with orna",
+        "braid"
+      ],
+      "personality": null,
+      "voice": null,
+      "name": null
+    },
+    {
+      "id": "debor",
+      "nameBn": "দেবর",
+      "nameEn": "Debor (the husband's younger brother)",
+      "group": "household",
+      "gender": "male",
+      "age": "young adult",
+      "typicalRole": "Young man of the house. Natural source of comedy and youthful trouble; teases his sister-in-law (bhabi).",
+      "appearance": "Yellow T-shirt, jeans, messy black hair.",
+      "mainColour": "#D9A22E",
+      "hairColour": "#161211",
+      "bodyWidth": 1.06,
+      "culturalMarkers": [],
+      "personality": null,
+      "voice": null,
+      "name": null
+    },
+    {
+      "id": "nonod",
+      "nameBn": "ননদ",
+      "nameEn": "Nonod (the husband's younger sister)",
+      "group": "household",
+      "gender": "female",
+      "age": "young adult",
+      "typicalRole": "Young woman of the house. Classic sister-in-law role: friend or rival of the wife, ally of the debor.",
+      "appearance": "Coral kameez, high ponytail, orna around the neck.",
+      "mainColour": "#E05A4E",
+      "hairColour": "#161211",
+      "bodyWidth": 1.04,
+      "culturalMarkers": [
+        "salwar kameez with orna"
+      ],
+      "personality": null,
+      "voice": null,
+      "name": null
+    },
+    {
+      "id": "boy",
+      "nameBn": "ছেলে (৫-৭)",
+      "nameEn": "Boy (age 5-7)",
+      "group": "household",
+      "gender": "male",
+      "age": "child, 5-7",
+      "typicalRole": "The older child. Good for innocent questions, mischief and educational moments. Assumed to be the couple's son (relationship not confirmed).",
+      "appearance": "Red T-shirt, shorts, spiky hair.",
+      "mainColour": "#B8323A",
+      "hairColour": "#161211",
+      "bodyScale": 0.9,
+      "culturalMarkers": [],
+      "personality": null,
+      "voice": null,
+      "name": null
+    },
+    {
+      "id": "girl",
+      "nameBn": "মেয়ে (৫-৭)",
+      "nameEn": "Girl (age 5-7)",
+      "group": "household",
+      "gender": "female",
+      "age": "child, 5-7",
+      "typicalRole": "The older girl child. Innocence, cuteness and learning scenes. Assumed to be the couple's daughter (relationship not confirmed).",
+      "appearance": "Yellow frock, two pigtails with red ribbons.",
+      "mainColour": "#D9A22E",
+      "hairColour": "#161211",
+      "bodyScale": 0.9,
+      "culturalMarkers": [],
+      "personality": null,
+      "voice": null,
+      "name": null
+    },
+    {
+      "id": "baby",
+      "nameBn": "কোলের শিশু",
+      "nameEn": "Lap baby",
+      "group": "household",
+      "gender": "male",
+      "age": "infant",
+      "typicalRole": "The baby carried in arms or sat on a bed. Mostly a prop for warmth, crying, laughing. Never speaks. Always drawn sitting (it has no stand/sit/floor change).",
+      "appearance": "Light blue romper, one tuft of hair.",
+      "mainColour": "#9CC7E8",
+      "hairColour": "#3A2A20",
+      "bodyScale": 0.7,
+      "culturalMarkers": [],
+      "personality": null,
+      "voice": null,
+      "name": null
+    },
+    {
+      "id": "wifeFather",
+      "nameBn": "বাবা (বউয়ের)",
+      "nameEn": "Wife's father",
+      "group": "visitor",
+      "gender": "male",
+      "age": "elder",
+      "typicalRole": "The wife's father. Visits, or is called on the phone, when the wife has trouble. A gentle counterweight to the in-laws.",
+      "appearance": "Sky-blue panjabi, side-parted grey hair, grey moustache.",
+      "mainColour": "#7FB3D5",
+      "hairColour": "#8E8A86",
+      "bodyWidth": 1.14,
+      "culturalMarkers": [
+        "panjabi"
+      ],
+      "personality": null,
+      "voice": null,
+      "name": null
+    },
+    {
+      "id": "wifeMother",
+      "nameBn": "মা (বউয়ের)",
+      "nameEn": "Wife's mother",
+      "group": "visitor",
+      "gender": "female",
+      "age": "elder",
+      "typicalRole": "The wife's mother. Worries about her daughter; emotional scenes (crying, comforting) come naturally to her.",
+      "appearance": "Red saree with the aanchal pulled over the head with a golden border, salt-and-pepper hair, no glasses.",
+      "mainColour": "#B8323A",
+      "hairColour": "#4E4A47",
+      "bodyWidth": 1.18,
+      "culturalMarkers": [
+        "saree aanchal over the head"
+      ],
+      "personality": null,
+      "voice": null,
+      "name": null
+    },
+    {
+      "id": "neighborUncle",
+      "nameBn": "প্রতিবেশী চাচা",
+      "nameEn": "Neighbour uncle (chacha)",
+      "group": "neighbour",
+      "gender": "male",
+      "age": "middle-aged to elder",
+      "typicalRole": "The neighbour man. Comic relief, gossip, unasked advice, sometimes a peacemaker.",
+      "appearance": "Bald with side hair, thick moustache, cream fotua and blue lungi, a round belly.",
+      "mainColour": "#E9DFC6",
+      "hairColour": "#2A1E18",
+      "bodyWidth": 1.3,
+      "culturalMarkers": [
+        "fotua",
+        "lungi"
+      ],
+      "personality": null,
+      "voice": null,
+      "name": null
+    },
+    {
+      "id": "neighborAunty",
+      "nameBn": "প্রতিবেশী আন্টি",
+      "nameEn": "Neighbour aunty",
+      "group": "neighbour",
+      "gender": "female",
+      "age": "middle-aged",
+      "typicalRole": "The neighbour woman. Gossip, comedy and the 'everyone knows everything' feel of a Bengali neighbourhood.",
+      "appearance": "Pink saree, hair in a bun on top, big earrings.",
+      "mainColour": "#C94A7A",
+      "hairColour": "#161211",
+      "bodyWidth": 1.26,
+      "culturalMarkers": [
+        "saree"
+      ],
+      "personality": null,
+      "voice": null,
+      "name": null
+    }
+  ]
+}
