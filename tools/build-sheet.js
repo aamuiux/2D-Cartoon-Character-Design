@@ -53,11 +53,12 @@ const lineup = CHARACTERS.map(c => `
       </figure>`).join('');
 
 const KIDS = ['boy', 'girl', 'baby'];
-const poseRow = pose => CHARACTERS.map(c => {
+// seatArms: 'side' (A) or 'front' (B); adultsOnly skips the kids, whose arms do not change.
+const poseRow = (pose, seatArms = 'side', adultsOnly = false) => CHARACTERS.filter(c => !adultsOnly || !KIDS.includes(c.id)).map(c => {
   const furn = c.id === 'baby' ? '' : (pose === 'sit' ? chair(KIDS.includes(c.id)) : mat());
   return `
       <figure class="pose-item">
-        <div class="pose-box"><svg viewBox="0 0 240 480" aria-hidden="true">${furn}</svg><div class="pose-fig">${render({ who: c.id, pose, expr: 'smile', skin: SKIN, crop: 'full' })}</div></div>
+        <div class="pose-box"><svg viewBox="0 0 240 480" aria-hidden="true">${furn}</svg><div class="pose-fig">${render({ who: c.id, pose, seatArms, expr: 'smile', skin: SKIN, crop: 'full' })}</div></div>
         <figcaption>${c.name}</figcaption>
       </figure>`;
 }).join('');
@@ -131,6 +132,8 @@ const html = `<!doctype html>
   .expr figcaption { font-size: 13px; font-weight: 600; color: var(--muted); text-align: center; }
   svg { width: 100%; height: 100%; }
   .pose-label { font-size: 17px; font-weight: 700; margin: 16px 0 8px; }
+  .pose-note { margin: 0 0 4px; color: var(--muted); font-size: 16px; }
+  .pose-head { font-size: 21px; color: var(--accent); margin: 28px 0 0; }
   .pose-row { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 4px; background: #EAD5B8; border-radius: 18px; padding: 14px 10px 8px; }
   @media (max-width: 900px) { .pose-row { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
   .pose-item { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; }
@@ -168,11 +171,20 @@ const html = `<!doctype html>
   </div>
 
   <h2 class="section">বসার ভঙ্গি</h2>
+  <p class="pose-note">বড়দের হাতের দুটো ভঙ্গি আছে, দৃশ্য অনুযায়ী যেকোনোটা ব্যবহার করা যাবে। ছোটদের হাত দুটোতেই একই।</p>
+  <h3 class="pose-head">A — কনুই দুই পাশে ভাঁজ, হাত হাঁটুর উপর (ডিফল্ট)</h3>
   <p class="pose-label">চেয়ারে বসা (সোফা, খাট, খাবার টেবিলেও একই ভঙ্গি)</p>
-  <div class="pose-row">${poseRow('sit')}
+  <div class="pose-row">${poseRow('sit', 'side')}
   </div>
   <p class="pose-label">মেঝেতে মাদুরে বসা</p>
-  <div class="pose-row">${poseRow('floor')}
+  <div class="pose-row">${poseRow('floor', 'side')}
+  </div>
+  <h3 class="pose-head">B — কনুই সামনে ভাঁজ, হাত কোলের মাঝে</h3>
+  <p class="pose-label">চেয়ারে বসা</p>
+  <div class="pose-row">${poseRow('sit', 'front', true)}
+  </div>
+  <p class="pose-label">মেঝেতে মাদুরে বসা</p>
+  <div class="pose-row">${poseRow('floor', 'front', true)}
   </div>
 
   <h2 class="section">একসাথে বসা: দৃশ্যের নমুনা</h2>

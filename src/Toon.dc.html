@@ -104,6 +104,15 @@ body{margin:0}
 <path d="{{lap}}" fill="url(#gt-soft)" stroke="none"></path>
 <path d="{{lapLine}}" fill="none" stroke="#2A0F14" stroke-width="2.4" opacity="0.3"></path>
 <path d="{{feet2}}" fill="{{feet2Fill}}"></path>
+<g transform="{{armT}}">
+<path d="{{sFore}}" fill="{{skin}}"></path>
+<path d="{{sFore}}" fill="url(#gt-side)" stroke="none"></path>
+<path d="{{sArms}}" fill="{{cloth}}"></path>
+<path d="{{sArms}}" fill="url(#gt-side)" stroke="none"></path>
+<path d="{{sCrease}}" fill="none" stroke="#2A0F14" stroke-width="2.2" opacity="0.3"></path>
+<path d="{{sHands}}" fill="{{skin}}"></path>
+<path d="{{sHands}}" fill="url(#gt-soft)" stroke="none"></path>
+</g>
 <path d="{{lapHands}}" fill="{{skin}}"></path>
 <path d="{{lapHands}}" fill="url(#gt-soft)" stroke="none"></path>
 </g>
@@ -112,7 +121,7 @@ body{margin:0}
 </svg>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"who":{"editor":"enum","options":["husband","wife","fatherInLaw","motherInLaw","debor","nonod","boy","girl","baby","wifeFather","wifeMother","neighborUncle","neighborAunty"],"default":"wife"},"expr":{"editor":"enum","options":["neutral","smile","laugh","sad","teary","cry","angry","surprised","worried"],"default":"neutral"},"pose":{"editor":"enum","options":["stand","sit","floor"],"default":"stand"},"skin":{"editor":"enum","options":["cream","warm","brown"],"default":"warm"},"crop":{"editor":"enum","options":["full","head"],"default":"full"},"$preview":{"width":240,"height":480}}'>
+<script type="text/x-dc" data-dc-script data-props='{"who":{"editor":"enum","options":["husband","wife","fatherInLaw","motherInLaw","debor","nonod","boy","girl","baby","wifeFather","wifeMother","neighborUncle","neighborAunty"],"default":"wife"},"expr":{"editor":"enum","options":["neutral","smile","laugh","sad","teary","cry","angry","surprised","worried"],"default":"neutral"},"pose":{"editor":"enum","options":["stand","sit","floor"],"default":"stand"},"skin":{"editor":"enum","options":["cream","warm","brown"],"default":"warm"},"crop":{"editor":"enum","options":["full","head"],"default":"full"},"seatArms":{"editor":"enum","options":["side","front"],"default":"side"},"$preview":{"width":240,"height":480}}'>
 class Component extends DCLogic {
   renderVals() {
     const who = this.props.who ?? 'wife';
@@ -328,12 +337,12 @@ class Component extends DCLogic {
         lapHands: 'M64 294 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z M158 294 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z' }
     } : {
       clipY: 296,
-      sit: { dy: 60,
+      sit: { dy: 60, armK: 1,
         lap: 'M62 346 Q120 336 178 346 L186 398 Q120 410 54 398 Z',
         shins: 'M78 396 L80 452 L108 452 L110 398 Z M130 398 L132 452 L160 452 L162 396 Z',
         feet2: 'M74 452 Q72 466 88 466 L110 466 Q112 456 106 452 Z M166 452 Q168 466 152 466 L130 466 Q128 456 134 452 Z',
         lapHands: 'M66 352 Q58 370 70 376 Q84 378 86 362 Z M174 352 Q182 370 170 376 Q156 378 154 362 Z' },
-      floor: { dy: 140,
+      floor: { dy: 140, armK: 1,
         lap: 'M34 424 Q120 404 206 424 Q222 452 196 468 Q120 478 44 468 Q18 452 34 424 Z',
         lapLine: 'M76 448 Q120 434 164 448',
         feet2: 'M58 458 a12 7 0 1 0 24 0 a12 7 0 1 0 -24 0 Z M158 458 a12 7 0 1 0 24 0 a12 7 0 1 0 -24 0 Z',
@@ -350,6 +359,35 @@ class Component extends DCLogic {
       lapFill: 'none', shinFill: 'none', feet2Fill: 'none'
     };
     const dyPose = PP ? PP.dy : 0;
+    // Seated adults: the whole arm is drawn over the lap so it rests on the knees
+    // instead of being cut by the lap edge.
+    const armOver = !!(PP && PP.armK);
+    // Bent arms for seated adults (left side; the right is mirrored).
+    // side: elbows bow out, hands rest on the knees. front: forearms come forward, hands meet on the lap.
+    const BENT = {
+      side: {
+        arm: 'M74 164 Q54 186 46 230 Q42 254 52 266 Q68 282 86 294 L94 280 Q76 266 68 250 Q66 222 80 202 Q86 196 92 196 Z',
+        sleeve: 'M74 164 Q56 184 49 212 L72 218 Q76 204 92 196 Z',
+        crease: 'M54 250 Q60 256 66 254',
+        hand: 'M84 292 Q92 306 104 300 Q112 292 102 282 L92 278 Z'
+      },
+      front: {
+        arm: 'M74 164 Q58 190 56 236 Q54 266 66 280 Q84 292 106 290 L106 272 Q86 272 78 258 Q74 222 92 196 Z',
+        sleeve: 'M74 164 Q60 184 57 212 L78 216 Q80 204 92 196 Z',
+        crease: 'M62 262 Q70 270 80 268',
+        hand: 'M104 290 Q118 294 120 282 Q120 270 104 272 Z'
+      }
+    };
+    const mirror = d => d.replace(/(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)/g, (m, x, y) => (240 - +x) + ' ' + y);
+    const both = d => d + ' ' + mirror(d);
+    const bent = BENT[this.props.seatArms] || BENT.side;
+    const short = !!c.forearms;
+    const armVals = armOver ? {
+      armT: 'translate(0 ' + PP.dy + ')',
+      sFore: short ? both(bent.arm) : '', sArms: both(short ? bent.sleeve : bent.arm),
+      sCrease: short ? '' : both(bent.crease), sHands: both(bent.hand), lapHands: '',
+      arms: '', forearms: '', hands: ''
+    } : { armT: 'translate(0 0)', sArms: '', sFore: '', sHands: '', sCrease: '' };
     const s = c.kid || 1;
     const tx = 120 * (1 - s);
     const ty = c.kid ? 466 - s * (who === 'baby' ? 246 : 314) : 0;
@@ -362,7 +400,7 @@ class Component extends DCLogic {
       hiCy: e.eyeCy - 3, hi2Cy: e.eyeCy + 3.5,
       allT: 'translate(' + tx + ' ' + ty + ') scale(' + s + ')', bodyT: bodyT,
       shadowRx: c.kid ? 80 * s : 74, viewBox: vb
-    }, poseVals);
+    }, poseVals, armVals);
   }
 }
 </script>
