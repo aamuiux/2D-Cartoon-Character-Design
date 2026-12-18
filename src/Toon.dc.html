@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>Toon character v3</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; height: 100%; min-width: 60px; min-height: 60px">
+<svg viewBox="{{viewBox}}" width="100%" height="100%" role="img" aria-label="{{label}}" style="display: block">
+<defs>
+<radialGradient id="gt-soft" cx="0.3" cy="0.22" r="0.95">
+<stop offset="0" stop-color="#ffffff" stop-opacity="0.30"></stop>
+<stop offset="0.42" stop-color="#ffffff" stop-opacity="0"></stop>
+<stop offset="0.78" stop-color="#4A1E14" stop-opacity="0.07"></stop>
+<stop offset="1" stop-color="#4A1E14" stop-opacity="0.24"></stop>
+</radialGradient>
+<linearGradient id="gt-side" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#ffffff" stop-opacity="0.14"></stop>
+<stop offset="0.35" stop-color="#ffffff" stop-opacity="0"></stop>
+<stop offset="0.7" stop-color="#4A1E14" stop-opacity="0"></stop>
+<stop offset="1" stop-color="#4A1E14" stop-opacity="0.2"></stop>
+</linearGradient>
+<clipPath id="gt-headclip-{{who}}"><path d="M62 78 C62 34 90 18 120 18 C150 18 178 34 178 78 C178 118 156 146 120 146 C84 146 62 118 62 78 Z"></path></clipPath>
+<filter id="gt-blur" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="5"></feGaussianBlur></filter>
+<filter id="gt-soften" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"></feGaussianBlur></filter>
+</defs>
+<ellipse cx="120" cy="466" rx="{{shadowRx}}" ry="9" fill="#2A0F14" opacity="0.26" filter="url(#gt-blur)"></ellipse>
+<g transform="{{allT}}">
+<g stroke="#141010" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+<path d="{{backHair}}" fill="{{hair}}"></path>
+<g transform="{{bodyT}}">
+<path d="{{legs}}" fill="{{pants}}"></path>
+<path d="{{legs}}" fill="url(#gt-side)" stroke="none"></path>
+<path d="{{feet}}" fill="{{shoe}}"></path>
+<path d="{{forearms}}" fill="{{skin}}"></path>
+<path d="{{forearms}}" fill="url(#gt-side)" stroke="none"></path>
+<path d="{{hands}}" fill="{{skin}}"></path>
+<path d="{{hands}}" fill="url(#gt-soft)" stroke="none"></path>
+<path d="{{lower}}" fill="{{lowerFill}}"></path>
+<path d="{{lower}}" fill="url(#gt-side)" stroke="none"></path>
+<path d="{{torso}}" fill="{{cloth}}"></path>
+<path d="{{torso}}" fill="url(#gt-soft)" stroke="none"></path>
+<path d="{{torso}}" fill="url(#gt-side)" stroke="none"></path>
+<path d="{{folds}}" fill="none" stroke="#2A0F14" stroke-width="2.4" opacity="0.22"></path>
+<path d="{{arms}}" fill="{{cloth}}"></path>
+<path d="{{arms}}" fill="url(#gt-side)" stroke="none"></path>
+<path d="{{detail}}" fill="{{detailFill}}"></path>
+<path d="{{detail}}" fill="url(#gt-soft)" stroke="none"></path>
+<path d="{{detail2}}" fill="none" stroke="{{detail2Col}}" stroke-width="3"></path>
+<path d="{{braid}}" fill="{{hair}}"></path>
+<path d="{{braidTie}}" fill="#E0A430"></path>
+</g>
+<path d="M106 136 h28 v20 q-14 7 -28 0 Z" fill="{{skin}}"></path>
+<path d="M106 137 h28 v11 q-14 8 -28 0 Z" fill="#4A1E14" opacity="0.22" stroke="none"></path>
+<path d="{{ears}}" fill="{{skin}}"></path>
+<path d="M62 78 C62 34 90 18 120 18 C150 18 178 34 178 78 C178 118 156 146 120 146 C84 146 62 118 62 78 Z" fill="{{skin}}"></path>
+<g clip-path="url(#gt-headclip-{{who}})" stroke="none">
+<path d="M62 78 C62 34 90 18 120 18 C150 18 178 34 178 78 C178 118 156 146 120 146 C84 146 62 118 62 78 Z" fill="url(#gt-soft)"></path>
+<path d="{{frontHair}}" transform="translate(3 7)" fill="#4A1E14" opacity="0.17" filter="url(#gt-soften)"></path>
+<path d="{{beard}}" fill="#2A1E18" opacity="0.13"></path>
+</g>
+<path d="{{wbeard}}" fill="#F4F1EC"></path>
+<path d="{{wbeard}}" fill="url(#gt-soft)" stroke="none"></path>
+<path d="{{frontHair}}" fill="{{hair}}"></path>
+<path d="{{cover}}" fill="{{coverFill}}"></path>
+<path d="{{cover}}" fill="url(#gt-soft)" stroke="none"></path>
+<path d="{{coverTrim}}" fill="none" stroke="#E0A430" stroke-width="3"></path>
+<path d="{{mustache}}" fill="{{hair}}"></path>
+<path d="{{lines}}" fill="none" stroke="#7A4A30" stroke-width="2" opacity="0.45"></path>
+<path d="{{sheen}}" fill="#ffffff" opacity="0.13" stroke="none"></path>
+<ellipse cx="88" cy="112" rx="10" ry="5.5" fill="#F06A5A" opacity="{{blushOp}}" stroke="none" filter="url(#gt-soften)"></ellipse>
+<ellipse cx="152" cy="112" rx="10" ry="5.5" fill="#F06A5A" opacity="{{blushOp}}" stroke="none" filter="url(#gt-soften)"></ellipse>
+<g display="{{eyesDisp}}" stroke="none">
+<ellipse cx="98" cy="{{eyeCy}}" rx="{{eyeRx}}" ry="{{eyeRy}}" fill="#141010"></ellipse>
+<ellipse cx="142" cy="{{eyeCy}}" rx="{{eyeRx}}" ry="{{eyeRy}}" fill="#141010"></ellipse>
+<circle cx="100" cy="{{hiCy}}" r="2.1" fill="#ffffff"></circle>
+<circle cx="144" cy="{{hiCy}}" r="2.1" fill="#ffffff"></circle>
+<circle cx="96" cy="{{hi2Cy}}" r="1.3" fill="#ffffff" opacity="{{hi2Op}}"></circle>
+<circle cx="140" cy="{{hi2Cy}}" r="1.3" fill="#ffffff" opacity="{{hi2Op}}"></circle>
+</g>
+<g display="{{glasses}}" fill="#ffffff" fill-opacity="0.1" stroke="#141010" stroke-width="2.8"><circle cx="98" cy="97" r="14"></circle><circle cx="142" cy="97" r="14"></circle><path d="M112 96 Q120 91 128 96 M84 95 L63 91 M156 95 L177 91" fill="none"></path></g>
+<path d="{{lid}}" fill="{{lidFill}}" stroke="#141010" stroke-width="2.8"></path>
+<path d="{{brow}}" fill="none" stroke="#141010" stroke-width="{{browW}}"></path>
+<path d="{{mouth}}" fill="{{mouthFill}}" stroke="#141010" stroke-width="2.8"></path>
+<path d="{{tongue}}" fill="#E07A6E" stroke="none"></path>
+<path d="{{tears}}" fill="#A9DDF5" stroke="#5FA8CC" stroke-width="1.4"></path>
+<path d="{{sweat}}" fill="#A9DDF5" stroke="#5FA8CC" stroke-width="1.4"></path>
+<path d="{{studs}}" fill="#E0A430" stroke="none"></path>
+<path d="{{bows}}" fill="#B8323A"></path>
+</g>
+</g>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"who":{"editor":"enum","options":["husband","wife","fatherInLaw","motherInLaw","debor","nonod","boy","girl","baby","wifeFather","wifeMother","neighborUncle","neighborAunty"],"default":"wife"},"expr":{"editor":"enum","options":["neutral","smile","laugh","sad","teary","cry","angry","surprised","worried"],"default":"neutral"},"skin":{"editor":"enum","options":["cream","warm","brown"],"default":"warm"},"crop":{"editor":"enum","options":["full","head"],"default":"full"},"$preview":{"width":240,"height":480}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const who = this.props.who ?? 'wife';
+    const expr = this.props.expr ?? 'neutral';
+    const tone = this.props.skin ?? 'warm';
+    const crop = this.props.crop ?? 'full';
+    const SKIN = { cream: '#F6E2C2', warm: '#EBC29B', brown: '#C98F67' };
+    const eyes = { eyesDisp: 'inline', eyeCy: 97, eyeRx: 5.6, eyeRy: 7.6, lid: '', lidFill: 'none', tears: '', sweat: '', tongue: '', browW: 3, blushOp: 0.28, hi2Op: 0 };
+    const E = {
+      neutral:   { brow: 'M86 77 Q97 72 108 76 M132 76 Q143 72 154 77', mouth: 'M112 120 Q120 125 128 120', mouthFill: 'none' },
+      smile:     { brow: 'M86 75 Q97 69 108 74 M132 74 Q143 69 154 75', mouth: 'M106 115 Q120 130 134 115 Q120 120 106 115 Z', mouthFill: '#7A2B2B', blushOp: 0.4 },
+      laugh:     { eyesDisp: 'none', lid: 'M89 99 Q98 88 107 99 M133 99 Q142 88 151 99', brow: 'M86 72 Q97 65 108 71 M132 71 Q143 65 154 72', mouth: 'M105 113 Q120 117 135 113 Q133 135 120 136 Q107 135 105 113 Z', mouthFill: '#7A2B2B', tongue: 'M111 129 Q120 123 129 129 Q126 135 120 135 Q114 135 111 129 Z', blushOp: 0.5 },
+      sad:       { eyeCy: 99, eyeRy: 6.8, lid: 'M90 92 Q98 91 106 94 M134 94 Q142 91 150 92', brow: 'M88 79 Q98 77 108 71 M132 71 Q142 77 152 79', mouth: 'M112 125 Q120 119 128 125', mouthFill: 'none', blushOp: 0.18 },
+      teary:     { eyeCy: 98, eyeRx: 6, eyeRy: 8, hi2Op: 1, brow: 'M88 78 Q98 76 108 71 M132 71 Q142 76 152 78', mouth: 'M111 124 Q114 120.5 117 123 Q120 125.5 123 123 Q126 120.5 129 124', mouthFill: 'none', tears: 'M89 103 Q98 112 107 103 Q98 108 89 103 Z M133 103 Q142 112 151 103 Q142 108 133 103 Z M147 111 Q143.5 120 147 124 Q151 120 148 111 Z', blushOp: 0.36 },
+      cry:       { eyesDisp: 'none', lid: 'M89 95 Q98 102 107 95 M133 95 Q142 102 151 95', brow: 'M88 80 Q98 78 108 70 M132 70 Q142 78 152 80', browW: 3.4, mouth: 'M106 129 Q120 110 134 129 Q120 138 106 129 Z', mouthFill: '#7A2B2B', tears: 'M95 101 Q90 120 95 138 Q100 120 100 101 Z M145 101 Q140 120 145 138 Q150 120 150 101 Z', blushOp: 0.45 },
+      angry:     { eyeRy: 6.2, eyeCy: 98, brow: 'M86 72 Q98 76 109 83 M131 83 Q142 76 154 72', browW: 3.8, mouth: 'M111 124 Q120 119 129 124', mouthFill: 'none', blushOp: 0.34 },
+      surprised: { eyeRx: 6.6, eyeRy: 9.2, eyeCy: 96, brow: 'M86 68 Q97 61 108 66 M132 66 Q143 61 154 68', mouth: 'M114.5 123 a5.5 7 0 1 0 11 0 a5.5 7 0 1 0 -11 0 Z', mouthFill: '#7A2B2B' },
+      worried:   { brow: 'M88 77 Q98 74 108 71 M132 71 Q142 74 152 77', mouth: 'M111 122 Q115.5 118 120 122 Q124.5 126 129 122', mouthFill: 'none', sweat: 'M166 58 Q159 71 166 76 Q173 71 166 58 Z', blushOp: 0.2 }
+    };
+    const e = Object.assign({}, eyes, E[expr] || E.neutral);
+    const H = {
+      torso: 'M72 166 Q76 152 120 150 Q164 152 168 166 L178 360 Q120 370 62 360 Z',
+      arms: 'M74 164 Q58 190 54 250 Q52 290 56 318 L74 318 Q74 286 80 250 Q84 214 92 196 Z M166 164 Q182 190 186 250 Q188 290 184 318 L166 318 Q166 286 160 250 Q156 214 148 196 Z',
+      hands: 'M56 316 Q50 336 60 344 Q74 348 76 330 L74 316 Z M184 316 Q190 336 180 344 Q166 348 164 330 L166 316 Z',
+      legs: 'M90 352 L88 452 L114 452 L118 372 L122 372 L126 452 L152 452 L150 352 Z',
+      feet: 'M84 452 Q82 466 98 466 L118 466 Q120 456 114 452 Z M156 452 Q158 466 142 466 L122 466 Q120 456 126 452 Z',
+      folds: 'M96 250 Q100 300 94 350 M146 250 Q142 300 148 350'
+    };
+    const W = {
+      torso: 'M76 166 Q80 152 120 150 Q160 152 164 166 Q160 220 166 250 L180 372 Q120 382 60 372 L74 250 Q80 220 76 166 Z',
+      arms: 'M78 164 Q64 190 60 250 Q58 290 62 316 L78 316 Q78 286 84 250 Q88 214 94 196 Z M162 164 Q176 190 180 250 Q182 290 178 316 L162 316 Q162 286 156 250 Q152 214 146 196 Z',
+      hands: 'M62 314 Q56 334 66 342 Q78 346 80 328 L78 314 Z M178 314 Q184 334 174 342 Q162 346 160 328 L162 314 Z',
+      legs: 'M94 364 L92 452 L114 452 L118 384 L122 384 L126 452 L148 452 L146 364 Z',
+      feet: 'M88 452 Q86 464 100 464 L116 464 Q118 456 113 452 Z M152 452 Q154 464 140 464 L124 464 Q122 456 127 452 Z',
+      folds: 'M100 290 Q98 330 92 368 M142 290 Q144 330 150 368'
+    };
+    const K = {
+      hands: 'M64 244 Q60 258 70 262 Q80 262 80 250 L80 244 Z M176 244 Q180 258 170 262 Q160 262 160 250 L160 244 Z',
+      feet: 'M86 300 Q84 314 98 314 L116 314 Q118 306 114 300 Z M154 300 Q156 314 142 314 L124 314 Q122 306 126 300 Z'
+    };
+    const EARS = 'M64 96 a7 10 0 1 0 0.1 0 Z M176 96 a7 10 0 1 0 0.1 0 Z';
+    const STUDS = 'M64 112 a3.5 3.5 0 1 0 7 0 a3.5 3.5 0 1 0 -7 0 Z M169 112 a3.5 3.5 0 1 0 7 0 a3.5 3.5 0 1 0 -7 0 Z';
+    const C = {
+      husband: Object.assign({}, H, {
+        label: 'স্বামী', female: false, sx: 1.12, cloth: '#E8702A', pants: '#F3E8D2', shoe: '#5A3A28', hair: '#161211', ears: EARS,
+        frontHair: 'M60 92 C54 40 84 10 122 12 C160 12 186 38 180 92 Q178 70 168 56 Q150 66 128 56 Q106 66 84 58 Q66 66 60 92 Z',
+        sheen: 'M86 30 Q104 20 126 22 Q108 26 92 38 Z',
+        beard: 'M64 96 Q70 146 120 146 Q170 146 176 96 Q164 130 120 134 Q76 130 64 96 Z',
+        detail: 'M115 152 h10 v58 h-10 Z', detailFill: '#C45A17',
+        detail2: 'M120 168 v0.1 M120 184 v0.1 M120 200 v0.1', detail2Col: '#F3E8D2'
+      }),
+      wife: Object.assign({}, W, {
+        label: 'স্ত্রী', female: true, sx: 1.12, cloth: '#2A9A8E', pants: '#1F7268', shoe: '#7B3F2A', hair: '#161211',
+        backHair: 'M58 88 C56 36 90 14 120 14 C150 14 184 36 182 88 C184 120 181 146 170 164 Q160 172 150 162 L150 124 L90 124 L90 162 Q80 172 70 164 C59 146 56 120 58 88 Z',
+        frontHair: 'M120 17 C97 17 72 30 64 60 C59 90 61 124 69 150 C72 159 77 162 81 160 C74 132 74 102 80 80 C87 61 102 50 120 48 Z M120 17 C143 17 168 30 176 60 C181 90 179 124 171 150 C168 159 163 162 159 160 C166 132 166 102 160 80 C153 61 138 50 120 48 Z',
+        sheen: 'M86 36 Q100 25 115 27 Q100 32 91 43 Z',
+        braid: 'M82 150 a11 13 0 1 0 0.1 0 Z M80 172 a11 13 0 1 0 0.1 0 Z M79 194 a11 13 0 1 0 0.1 0 Z M78 216 a10 12 0 1 0 0.1 0 Z M78 237 a9 11 0 1 0 0.1 0 Z M78 256 Q72 272 80 280 Q88 272 82 256 Z',
+        braidTie: 'M72 252 h14 v6 h-14 Z',
+        detail: 'M80 158 Q120 206 160 158 L170 176 Q166 260 160 334 L142 336 Q144 262 150 202 Q120 238 90 202 Q96 262 98 336 L80 334 Q74 260 70 176 Z', detailFill: '#F5EBD3',
+        detail2: 'M70 176 Q120 224 170 176', detail2Col: '#E0A430', studs: STUDS
+      }),
+      fatherInLaw: Object.assign({}, H, {
+        label: 'শ্বশুর', female: false, sx: 1.22, cloth: '#F2EEE6', pants: '#E6DFD0', shoe: '#4A3426', hair: '#A6A29E', ears: EARS,
+        frontHair: 'M60 98 C55 62 64 40 82 30 Q72 58 74 100 Z M180 98 C185 62 176 40 158 30 Q168 58 166 100 Z M92 24 Q120 15 148 24 Q120 21 92 24 Z',
+        wbeard: 'M64 100 Q60 132 80 148 Q92 162 106 156 Q113 166 120 160 Q127 166 134 156 Q148 162 160 148 Q180 132 176 100 Q170 126 154 131 Q138 127 120 133 Q102 127 86 131 Q70 126 64 100 Z',
+        lines: 'M100 44 Q120 40 140 44 M104 52 Q120 49 136 52',
+        glasses: 'inline',
+        detail: 'M115 152 h10 v58 h-10 Z', detailFill: '#2A9A8E',
+        detail2: 'M120 168 v0.1 M120 184 v0.1 M120 200 v0.1', detail2Col: '#F2EEE6'
+      }),
+      motherInLaw: Object.assign({}, W, {
+        label: 'শাশুড়ি', female: true, sx: 1.22, cloth: '#7E3B86', pants: 'none', shoe: '#7B3F2A', hair: '#A8A4A0',
+        torso: 'M76 166 Q80 152 120 150 Q160 152 164 166 Q162 230 168 270 L182 456 Q120 466 58 456 L72 270 Q78 230 76 166 Z',
+        legs: '',
+        feet: 'M92 452 Q90 464 104 464 L118 464 Q120 456 115 452 Z M148 452 Q150 464 136 464 L122 464 Q120 456 125 452 Z',
+        folds: 'M100 300 Q96 380 92 450 M140 300 Q144 380 148 450',
+        frontHair: 'M120 38 C96 38 76 50 68 76 Q90 58 120 56 Q150 58 172 76 C164 50 144 38 120 38 Z',
+        cover: 'M50 108 C44 34 84 6 120 6 C156 6 196 34 190 108 C192 140 188 162 178 172 L166 162 C178 120 174 72 152 50 Q120 32 88 50 C66 72 62 120 74 162 L62 172 C52 162 48 140 50 108 Z',
+        coverFill: '#7E3B86',
+        coverTrim: 'M66 160 C60 116 66 70 88 50 Q120 32 152 50 C174 70 180 116 174 160',
+        detail: 'M146 154 Q166 158 170 174 L104 458 L80 454 Z', detailFill: '#9A4FA2',
+        detail2: 'M170 174 L104 458 M146 154 L80 454', detail2Col: '#E0A430',
+        glasses: 'inline'
+      }),
+      debor: Object.assign({}, H, {
+        label: 'দেবর', female: false, sx: 1.06, cloth: '#D9A22E', pants: '#3C5A8A', shoe: '#E9E2D4', hair: '#161211', ears: EARS,
+        torso: 'M72 166 Q76 152 120 150 Q164 152 168 166 L172 300 Q120 308 68 300 Z',
+        arms: 'M74 164 Q60 180 56 212 L80 216 Q84 196 92 186 Z M166 164 Q180 180 184 212 L160 216 Q156 196 148 186 Z',
+        forearms: 'M58 212 Q52 262 56 318 L74 318 Q74 270 80 216 Z M182 212 Q188 262 184 318 L166 318 Q166 270 160 216 Z',
+        legs: 'M88 296 L86 452 L114 452 L118 330 L122 330 L126 452 L154 452 L152 296 Z',
+        folds: 'M100 240 Q104 270 98 298 M140 240 Q136 270 142 298 M100 400 L104 440 M140 400 L136 440',
+        detail2: 'M106 152 Q120 166 134 152', detail2Col: '#141010',
+        frontHair: 'M58 94 C50 36 86 6 122 10 C160 8 190 38 182 94 Q176 66 164 54 L170 40 Q150 54 132 46 L136 34 Q118 48 100 44 L102 32 Q86 48 74 52 Q64 66 58 94 Z',
+        sheen: 'M90 30 Q106 20 124 22 Q108 27 96 38 Z'
+      }),
+      nonod: Object.assign({}, W, {
+        label: 'ননদ', female: true, sx: 1.04, cloth: '#E05A4E', pants: '#F5EBD3', shoe: '#7B3F2A', hair: '#161211',
+        backHair: 'M58 88 C56 36 90 14 120 14 C150 14 184 36 182 88 C182 104 178 116 172 124 L68 124 C62 116 58 104 58 88 Z M156 34 Q200 32 198 92 Q196 142 176 166 Q186 112 168 62 Z',
+        frontHair: 'M60 96 C56 38 90 16 120 16 C152 16 184 38 180 96 Q176 66 160 52 Q132 70 96 56 Q78 64 70 80 Q64 88 60 96 Z',
+        sheen: 'M88 32 Q104 22 120 24 Q104 29 94 40 Z',
+        detail: 'M80 158 Q120 200 160 158 L166 172 Q120 222 74 172 Z', detailFill: '#F5EBD3',
+        bows: 'M152 32 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 Z', studs: STUDS
+      }),
+      boy: {
+        label: 'ছেলে', female: false, kid: 0.9, sx: 1, cloth: '#B8323A', shoe: '#2A9A8E', hair: '#161211', ears: EARS,
+        torso: 'M80 160 Q84 150 120 148 Q156 150 160 160 L164 244 Q120 252 76 244 Z',
+        arms: 'M82 160 Q68 172 64 196 L84 200 Q88 184 94 176 Z M158 160 Q172 172 176 196 L156 200 Q152 184 146 176 Z',
+        forearms: 'M66 196 Q60 220 64 246 L80 246 Q80 222 84 200 Z M174 196 Q180 220 176 246 L160 246 Q160 222 156 200 Z',
+        hands: K.hands, feet: K.feet,
+        legs: 'M92 268 L92 302 L114 302 L114 268 Z M126 268 L126 302 L148 302 L148 268 Z',
+        lower: 'M84 236 L82 276 L116 276 L118 256 L122 256 L124 276 L158 276 L156 236 Z', lowerFill: '#3C5A8A',
+        detail2: 'M106 150 Q120 162 134 150', detail2Col: '#141010',
+        frontHair: 'M60 94 C54 38 88 10 122 12 C158 12 188 40 180 94 Q176 68 166 58 L172 44 Q154 58 138 50 L142 36 Q124 52 106 46 L106 34 Q90 50 78 54 Q66 66 60 94 Z',
+        sheen: 'M90 30 Q106 20 124 22 Q108 27 96 38 Z'
+      },
+      girl: {
+        label: 'মেয়ে', female: true, kid: 0.9, sx: 1, cloth: '#D9A22E', shoe: '#B8323A', hair: '#161211',
+        torso: 'M82 160 Q86 150 120 148 Q154 150 158 160 Q156 200 162 210 L172 268 Q120 278 68 268 L78 210 Q84 200 82 160 Z',
+        arms: 'M84 158 Q66 166 66 188 Q80 194 94 180 Z M156 158 Q174 166 174 188 Q160 194 146 180 Z',
+        forearms: 'M68 186 Q62 216 66 246 L80 246 Q80 218 86 190 Z M172 186 Q178 216 174 246 L160 246 Q160 218 154 190 Z',
+        hands: K.hands, feet: K.feet,
+        legs: 'M94 266 L94 302 L114 302 L114 266 Z M126 266 L126 302 L146 302 L146 266 Z',
+        detail: 'M98 150 Q108 168 120 158 Q132 168 142 150 Q120 156 98 150 Z', detailFill: '#F5EBD3',
+        folds: 'M104 220 Q100 246 96 268 M136 220 Q140 246 144 268',
+        backHair: 'M58 90 C56 36 90 14 120 14 C150 14 184 36 182 90 L60 90 Z M44 80 Q22 100 30 140 Q36 156 48 150 Q44 120 62 100 Z M196 80 Q218 100 210 140 Q204 156 192 150 Q196 120 178 100 Z',
+        frontHair: 'M60 96 C56 38 90 16 120 16 C150 16 184 38 180 96 Q178 74 170 62 L70 62 Q62 74 60 96 Z',
+        sheen: 'M88 30 Q104 21 120 23 Q104 28 94 38 Z',
+        bows: 'M52 84 l-12 -8 l0 16 Z M52 84 l12 -8 l0 16 Z M188 84 l-12 -8 l0 16 Z M188 84 l12 -8 l0 16 Z'
+      },
+      wifeFather: Object.assign({}, H, {
+        label: 'বাবা (বউয়ের)', female: false, sx: 1.14, cloth: '#7FB3D5', pants: '#F3E8D2', shoe: '#4A3426', hair: '#8E8A86', ears: EARS,
+        frontHair: 'M60 94 C54 44 84 14 122 16 C160 16 186 42 180 94 Q176 70 164 58 Q140 64 112 52 Q96 62 80 60 Q66 70 60 94 Z',
+        sheen: 'M88 32 Q106 22 126 24 Q108 29 94 40 Z',
+        mustache: 'M98 113 Q108 105 120 110 Q132 105 142 113 Q132 118 120 115 Q108 118 98 113 Z',
+        lines: 'M104 64 Q120 61 136 64',
+        detail: 'M115 152 h10 v58 h-10 Z', detailFill: '#4F86AD',
+        detail2: 'M120 168 v0.1 M120 184 v0.1 M120 200 v0.1', detail2Col: '#F3E8D2'
+      }),
+      wifeMother: Object.assign({}, W, {
+        label: 'মা (বউয়ের)', female: true, sx: 1.18, cloth: '#B8323A', pants: 'none', shoe: '#7B3F2A', hair: '#4E4A47',
+        torso: 'M76 166 Q80 152 120 150 Q160 152 164 166 Q162 230 168 270 L182 456 Q120 466 58 456 L72 270 Q78 230 76 166 Z',
+        legs: '',
+        feet: 'M92 452 Q90 464 104 464 L118 464 Q120 456 115 452 Z M148 452 Q150 464 136 464 L122 464 Q120 456 125 452 Z',
+        folds: 'M100 300 Q96 380 92 450 M140 300 Q144 380 148 450',
+        backHair: 'M58 88 C56 36 90 14 120 14 C150 14 184 36 182 88 C182 104 178 116 172 124 L68 124 C62 116 58 104 58 88 Z M150 118 a18 18 0 1 0 36 0 a18 18 0 1 0 -36 0 Z',
+        frontHair: 'M120 18 C96 18 72 30 64 60 C60 76 60 90 62 100 Q70 66 96 54 Q110 48 120 50 Z M120 18 C144 18 168 30 176 60 C180 76 180 90 178 100 Q170 66 144 54 Q130 48 120 50 Z',
+        sheen: 'M78 44 Q92 28 112 24 Q96 34 86 50 Z',
+        detail: 'M146 154 Q166 158 170 174 L104 458 L80 454 Z', detailFill: '#D9535A',
+        detail2: 'M170 174 L104 458 M146 154 L80 454', detail2Col: '#E0A430',
+        studs: STUDS
+      }),
+      neighborUncle: Object.assign({}, H, {
+        label: 'প্রতিবেশী চাচা', female: false, sx: 1.3, cloth: '#E9DFC6', pants: 'none', shoe: '#5A3A28', hair: '#3A3634', ears: EARS,
+        torso: 'M72 166 Q76 152 120 150 Q164 152 168 166 Q182 240 172 300 Q120 312 68 300 Q58 240 72 166 Z',
+        arms: 'M74 164 Q60 180 56 212 L80 216 Q84 196 92 186 Z M166 164 Q180 180 184 212 L160 216 Q156 196 148 186 Z',
+        forearms: 'M58 212 Q52 262 56 318 L74 318 Q74 270 80 216 Z M182 212 Q188 262 184 318 L166 318 Q166 270 160 216 Z',
+        legs: '',
+        lower: 'M70 292 L74 454 L166 454 L170 292 Q120 304 70 292 Z', lowerFill: '#3C5A8A',
+        folds: 'M92 302 L94 452 M110 304 L110 452 M130 304 L130 452 M148 302 L146 452 M100 240 Q110 256 120 258',
+        detail2: 'M108 152 L120 170 L132 152', detail2Col: '#141010',
+        frontHair: 'M60 100 C56 70 62 50 76 40 Q70 66 74 102 Z M180 100 C184 70 178 50 164 40 Q170 66 166 102 Z',
+        sheen: 'M92 30 Q110 22 130 26 Q110 28 96 38 Z',
+        mustache: 'M94 114 Q106 103 120 110 Q134 103 146 114 Q140 122 128 118 Q120 116 112 118 Q100 122 94 114 Z',
+        lines: 'M100 46 Q120 42 140 46 M104 54 Q120 51 136 54'
+      }),
+      neighborAunty: Object.assign({}, W, {
+        label: 'প্রতিবেশী আন্টি', female: true, sx: 1.26, cloth: '#C94A7A', pants: 'none', shoe: '#7B3F2A', hair: '#161211',
+        torso: 'M76 166 Q80 152 120 150 Q160 152 164 166 Q162 230 168 270 L182 456 Q120 466 58 456 L72 270 Q78 230 76 166 Z',
+        legs: '',
+        feet: 'M92 452 Q90 464 104 464 L118 464 Q120 456 115 452 Z M148 452 Q150 464 136 464 L122 464 Q120 456 125 452 Z',
+        folds: 'M100 300 Q96 380 92 450 M140 300 Q144 380 148 450',
+        backHair: 'M58 88 C56 36 90 14 120 14 C150 14 184 36 182 88 C182 104 178 116 172 124 L68 124 C62 116 58 104 58 88 Z M96 8 a24 16 0 1 0 48 0 a24 16 0 1 0 -48 0 Z',
+        frontHair: 'M120 18 C96 18 72 30 64 60 C60 76 60 90 62 100 Q70 66 96 54 Q110 48 120 50 Z M120 18 C144 18 168 30 176 60 C180 76 180 90 178 100 Q170 66 144 54 Q130 48 120 50 Z',
+        sheen: 'M78 44 Q92 28 112 24 Q96 34 86 50 Z',
+        detail: 'M146 154 Q166 158 170 174 L104 458 L80 454 Z', detailFill: '#E07AA0',
+        detail2: 'M170 174 L104 458 M146 154 L80 454', detail2Col: '#E0A430',
+        studs: 'M59 114 a6.5 6.5 0 1 0 13 0 a6.5 6.5 0 1 0 -13 0 Z M168 114 a6.5 6.5 0 1 0 13 0 a6.5 6.5 0 1 0 -13 0 Z'
+      }),
+      baby: {
+        label: 'কোলের শিশু', female: false, kid: 0.7, sx: 1, cloth: '#9CC7E8', hair: '#3A2A20', ears: EARS,
+        torso: 'M78 150 Q120 140 162 150 Q184 200 172 238 Q120 254 68 238 Q56 200 78 150 Z',
+        arms: 'M80 160 Q60 180 62 206 Q70 214 80 206 Q80 186 92 172 Z M160 160 Q180 180 178 206 Q170 214 160 206 Q160 186 148 172 Z',
+        hands: 'M60 204 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0 Z M160 204 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0 Z',
+        legs: 'M74 232 a22 14 0 1 0 44 0 a22 14 0 1 0 -44 0 Z M122 232 a22 14 0 1 0 44 0 a22 14 0 1 0 -44 0 Z',
+        feet: 'M70 236 a9 8 0 1 0 18 0 a9 8 0 1 0 -18 0 Z M152 236 a9 8 0 1 0 18 0 a9 8 0 1 0 -18 0 Z',
+        frontHair: 'M112 20 Q116 2 132 8 Q120 10 122 22 Z M100 24 Q104 12 114 14 Q106 18 108 24 Z'
+      }
+    };
+    const base = {
+      backHair: '', braid: '', braidTie: '', ears: '', beard: '', wbeard: '', cover: '', coverFill: 'none', coverTrim: '',
+      lines: '', mustache: '', glasses: 'none', forearms: '', lower: '', lowerFill: 'none', studs: '', bows: '', folds: '',
+      detail: '', detailFill: 'none', detail2: '', detail2Col: 'none', sheen: '', pants: 'none', shoe: '#5A3A28', kid: 0
+    };
+    const c = Object.assign({}, base, C[who] || C.wife);
+    const skinHex = SKIN[tone] || SKIN.warm;
+    if (who === 'baby') { c.pants = c.cloth; c.shoe = skinHex; }
+    if (c.kid && who !== 'baby') { c.pants = skinHex; }
+    const s = c.kid || 1;
+    const tx = 120 * (1 - s);
+    const ty = c.kid ? 466 - s * (who === 'baby' ? 246 : 314) : 0;
+    const bodyT = 'translate(' + (120 * (1 - c.sx)) + ' 0) scale(' + c.sx + ' 1)';
+    const vb = crop === 'head'
+      ? (tx + s * 42) + ' ' + (ty - s * 14) + ' ' + (s * 156) + ' ' + (s * 184)
+      : '0 0 240 480';
+    return Object.assign({}, c, e, {
+      who: who, skin: skinHex, blushOp: c.female ? e.blushOp : 0,
+      hiCy: e.eyeCy - 3, hi2Cy: e.eyeCy + 3.5,
+      allT: 'translate(' + tx + ' ' + ty + ') scale(' + s + ')', bodyT: bodyT,
+      shadowRx: c.kid ? 80 * s : 74, viewBox: vb
+    });
+  }
+}
+</script>
+</body>
+</html>
