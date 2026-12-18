@@ -28,12 +28,14 @@ body{margin:0}
 <stop offset="1" stop-color="#4A1E14" stop-opacity="0.2"></stop>
 </linearGradient>
 <clipPath id="gt-headclip-{{who}}"><path d="M62 78 C62 34 90 18 120 18 C150 18 178 34 178 78 C178 118 156 146 120 146 C84 146 62 118 62 78 Z"></path></clipPath>
+<clipPath id="gt-pose-{{who}}-{{pose}}" clipPathUnits="userSpaceOnUse"><rect x="-200" y="-200" width="640" height="{{clipH}}"></rect></clipPath>
 <filter id="gt-blur" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="5"></feGaussianBlur></filter>
 <filter id="gt-soften" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"></feGaussianBlur></filter>
 </defs>
 <ellipse cx="120" cy="466" rx="{{shadowRx}}" ry="9" fill="#2A0F14" opacity="0.26" filter="url(#gt-blur)"></ellipse>
 <g transform="{{allT}}">
 <g stroke="#141010" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+<g transform="{{upperT}}" clip-path="url(#gt-pose-{{who}}-{{pose}})">
 <path d="{{backHair}}" fill="{{hair}}"></path>
 <g transform="{{bodyT}}">
 <path d="{{legs}}" fill="{{pants}}"></path>
@@ -95,17 +97,29 @@ body{margin:0}
 <path d="{{studs}}" fill="#E0A430" stroke="none"></path>
 <path d="{{bows}}" fill="#B8323A"></path>
 </g>
+<g transform="{{bodyT}}">
+<path d="{{shins}}" fill="{{shinFill}}"></path>
+<path d="{{shins}}" fill="url(#gt-side)" stroke="none"></path>
+<path d="{{lap}}" fill="{{lapFill}}"></path>
+<path d="{{lap}}" fill="url(#gt-soft)" stroke="none"></path>
+<path d="{{lapLine}}" fill="none" stroke="#2A0F14" stroke-width="2.4" opacity="0.3"></path>
+<path d="{{feet2}}" fill="{{feet2Fill}}"></path>
+<path d="{{lapHands}}" fill="{{skin}}"></path>
+<path d="{{lapHands}}" fill="url(#gt-soft)" stroke="none"></path>
+</g>
+</g>
 </g>
 </svg>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"who":{"editor":"enum","options":["husband","wife","fatherInLaw","motherInLaw","debor","nonod","boy","girl","baby","wifeFather","wifeMother","neighborUncle","neighborAunty"],"default":"wife"},"expr":{"editor":"enum","options":["neutral","smile","laugh","sad","teary","cry","angry","surprised","worried"],"default":"neutral"},"skin":{"editor":"enum","options":["cream","warm","brown"],"default":"warm"},"crop":{"editor":"enum","options":["full","head"],"default":"full"},"$preview":{"width":240,"height":480}}'>
+<script type="text/x-dc" data-dc-script data-props='{"who":{"editor":"enum","options":["husband","wife","fatherInLaw","motherInLaw","debor","nonod","boy","girl","baby","wifeFather","wifeMother","neighborUncle","neighborAunty"],"default":"wife"},"expr":{"editor":"enum","options":["neutral","smile","laugh","sad","teary","cry","angry","surprised","worried"],"default":"neutral"},"pose":{"editor":"enum","options":["stand","sit","floor"],"default":"stand"},"skin":{"editor":"enum","options":["cream","warm","brown"],"default":"warm"},"crop":{"editor":"enum","options":["full","head"],"default":"full"},"$preview":{"width":240,"height":480}}'>
 class Component extends DCLogic {
   renderVals() {
     const who = this.props.who ?? 'wife';
     const expr = this.props.expr ?? 'neutral';
     const tone = this.props.skin ?? 'warm';
     const crop = this.props.crop ?? 'full';
+    const pose0 = this.props.pose ?? 'stand';
     const SKIN = { cream: '#F6E2C2', warm: '#EBC29B', brown: '#C98F67' };
     const eyes = { eyesDisp: 'inline', eyeCy: 97, eyeRx: 5.6, eyeRy: 7.6, lid: '', lidFill: 'none', tears: '', sweat: '', tongue: '', browW: 3, blushOp: 0.28, hi2Op: 0 };
     const E = {
@@ -185,7 +199,7 @@ class Component extends DCLogic {
         glasses: 'inline'
       }),
       debor: Object.assign({}, H, {
-        label: 'দেবর', female: false, sx: 1.06, cloth: '#D9A22E', pants: '#3C5A8A', shoe: '#E9E2D4', hair: '#161211', ears: EARS,
+        label: 'দেবর', lapFill: '#3C5A8A', female: false, sx: 1.06, cloth: '#D9A22E', pants: '#3C5A8A', shoe: '#E9E2D4', hair: '#161211', ears: EARS,
         torso: 'M72 166 Q76 152 120 150 Q164 152 168 166 L172 300 Q120 308 68 300 Z',
         arms: 'M74 164 Q60 180 56 212 L80 216 Q84 196 92 186 Z M166 164 Q180 180 184 212 L160 216 Q156 196 148 186 Z',
         forearms: 'M58 212 Q52 262 56 318 L74 318 Q74 270 80 216 Z M182 212 Q188 262 184 318 L166 318 Q166 270 160 216 Z',
@@ -204,7 +218,7 @@ class Component extends DCLogic {
         bows: 'M152 32 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 Z', studs: STUDS
       }),
       boy: {
-        label: 'ছেলে', female: false, kid: 0.9, sx: 1, cloth: '#B8323A', shoe: '#2A9A8E', hair: '#161211', ears: EARS,
+        label: 'ছেলে', lapFill: '#3C5A8A', shinFill: 'SKIN', female: false, kid: 0.9, sx: 1, cloth: '#B8323A', shoe: '#2A9A8E', hair: '#161211', ears: EARS,
         torso: 'M80 160 Q84 150 120 148 Q156 150 160 160 L164 244 Q120 252 76 244 Z',
         arms: 'M82 160 Q68 172 64 196 L84 200 Q88 184 94 176 Z M158 160 Q172 172 176 196 L156 200 Q152 184 146 176 Z',
         forearms: 'M66 196 Q60 220 64 246 L80 246 Q80 222 84 200 Z M174 196 Q180 220 176 246 L160 246 Q160 222 156 200 Z',
@@ -216,7 +230,7 @@ class Component extends DCLogic {
         sheen: 'M90 30 Q106 20 124 22 Q108 27 96 38 Z'
       },
       girl: {
-        label: 'মেয়ে', female: true, kid: 0.9, sx: 1, cloth: '#D9A22E', shoe: '#B8323A', hair: '#161211',
+        label: 'মেয়ে', shinFill: 'SKIN', female: true, kid: 0.9, sx: 1, cloth: '#D9A22E', shoe: '#B8323A', hair: '#161211',
         torso: 'M82 160 Q86 150 120 148 Q154 150 158 160 Q156 200 162 210 L172 268 Q120 278 68 268 L78 210 Q84 200 82 160 Z',
         arms: 'M84 158 Q66 166 66 188 Q80 194 94 180 Z M156 158 Q174 166 174 188 Q160 194 146 180 Z',
         forearms: 'M68 186 Q62 216 66 246 L80 246 Q80 218 86 190 Z M172 186 Q178 216 174 246 L160 246 Q160 218 154 190 Z',
@@ -252,7 +266,7 @@ class Component extends DCLogic {
         detail2: 'M170 174 L104 458 M146 154 L80 454', detail2Col: '#E0A430'
       }),
       neighborUncle: Object.assign({}, H, {
-        label: 'প্রতিবেশী চাচা', female: false, sx: 1.3, cloth: '#E9DFC6', pants: 'none', shoe: '#5A3A28', hair: '#3A3634', ears: EARS,
+        label: 'প্রতিবেশী চাচা', lapFill: '#3C5A8A', shinFill: '#3C5A8A', female: false, sx: 1.3, cloth: '#E9DFC6', pants: 'none', shoe: '#5A3A28', hair: '#3A3634', ears: EARS,
         torso: 'M72 166 Q76 152 120 150 Q164 152 168 166 Q182 240 172 300 Q120 312 68 300 Q58 240 72 166 Z',
         arms: 'M74 164 Q60 180 56 212 L80 216 Q84 196 92 186 Z M166 164 Q180 180 184 212 L160 216 Q156 196 148 186 Z',
         forearms: 'M58 212 Q52 262 56 318 L74 318 Q74 270 80 216 Z M182 212 Q188 262 184 318 L166 318 Q166 270 160 216 Z',
@@ -297,19 +311,58 @@ class Component extends DCLogic {
     const skinHex = SKIN[tone] || SKIN.warm;
     if (who === 'baby') { c.pants = c.cloth; c.shoe = skinHex; }
     if (c.kid && who !== 'baby') { c.pants = skinHex; }
+    if (c.shinFill === 'SKIN') { c.shinFill = skinHex; }
+    const pose = who === 'baby' ? 'stand' : pose0;
+    const kidP = !!c.kid;
+    const P = kidP ? {
+      clipY: 250,
+      sit: { dy: 24,
+        lap: 'M72 266 Q120 258 168 266 L172 290 Q120 298 68 290 Z',
+        shins: 'M90 288 L90 304 L112 304 L112 290 Z M128 290 L128 304 L150 304 L150 288 Z',
+        feet2: K.feet,
+        lapHands: 'M70 268 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z M152 268 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z' },
+      floor: { dy: 50,
+        lap: 'M60 292 Q120 280 180 292 Q190 306 176 316 Q120 322 64 316 Q50 306 60 292 Z',
+        lapLine: 'M86 304 Q120 296 154 304',
+        feet2: 'M74 311 a8 5 0 1 0 16 0 a8 5 0 1 0 -16 0 Z M150 311 a8 5 0 1 0 16 0 a8 5 0 1 0 -16 0 Z',
+        lapHands: 'M64 294 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z M158 294 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z' }
+    } : {
+      clipY: 296,
+      sit: { dy: 60,
+        lap: 'M62 346 Q120 336 178 346 L186 398 Q120 410 54 398 Z',
+        shins: 'M78 396 L80 452 L108 452 L110 398 Z M130 398 L132 452 L160 452 L162 396 Z',
+        feet2: 'M74 452 Q72 466 88 466 L110 466 Q112 456 106 452 Z M166 452 Q168 466 152 466 L130 466 Q128 456 134 452 Z',
+        lapHands: 'M66 352 Q58 370 70 376 Q84 378 86 362 Z M174 352 Q182 370 170 376 Q156 378 154 362 Z' },
+      floor: { dy: 140,
+        lap: 'M34 424 Q120 404 206 424 Q222 452 196 468 Q120 478 44 468 Q18 452 34 424 Z',
+        lapLine: 'M76 448 Q120 434 164 448',
+        feet2: 'M58 458 a12 7 0 1 0 24 0 a12 7 0 1 0 -24 0 Z M158 458 a12 7 0 1 0 24 0 a12 7 0 1 0 -24 0 Z',
+        lapHands: 'M50 426 Q42 444 54 450 Q68 452 70 436 Z M190 426 Q198 444 186 450 Q172 452 170 436 Z' }
+    };
+    const PP = pose === 'stand' ? null : P[pose];
+    const poseVals = PP ? {
+      upperT: 'translate(0 ' + PP.dy + ')', clipH: P.clipY + 200,
+      lap: PP.lap, lapLine: PP.lapLine || '', shins: PP.shins || '', feet2: PP.feet2, lapHands: PP.lapHands,
+      lapFill: c.lapFill || c.cloth, shinFill: c.shinFill || (c.pants === 'none' ? c.cloth : c.pants),
+      feet2Fill: pose === 'floor' ? skinHex : c.shoe
+    } : {
+      upperT: 'translate(0 0)', clipH: 4000, lap: '', lapLine: '', shins: '', feet2: '', lapHands: '',
+      lapFill: 'none', shinFill: 'none', feet2Fill: 'none'
+    };
+    const dyPose = PP ? PP.dy : 0;
     const s = c.kid || 1;
     const tx = 120 * (1 - s);
     const ty = c.kid ? 466 - s * (who === 'baby' ? 246 : 314) : 0;
     const bodyT = 'translate(' + (120 * (1 - c.sx)) + ' 0) scale(' + c.sx + ' 1)';
     const vb = crop === 'head'
-      ? (tx + s * 42) + ' ' + (ty - s * 14) + ' ' + (s * 156) + ' ' + (s * 184)
+      ? (tx + s * 42) + ' ' + (ty + s * (dyPose - 14)) + ' ' + (s * 156) + ' ' + (s * 184)
       : '0 0 240 480';
     return Object.assign({}, c, e, {
-      who: who, skin: skinHex, blushOp: c.female ? e.blushOp : 0,
+      who: who, pose: pose, skin: skinHex, blushOp: c.female ? e.blushOp : 0,
       hiCy: e.eyeCy - 3, hi2Cy: e.eyeCy + 3.5,
       allT: 'translate(' + tx + ' ' + ty + ') scale(' + s + ')', bodyT: bodyT,
       shadowRx: c.kid ? 80 * s : 74, viewBox: vb
-    });
+    }, poseVals);
   }
 }
 </script>

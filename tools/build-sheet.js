@@ -19,6 +19,7 @@ function render(props) {
   });
 }
 
+const { chair, mat, SCENES } = require('./furniture.js');
 const VERSION = 'v3';
 const DATE = '2026-12-18';
 const SKIN = 'warm';
@@ -50,6 +51,26 @@ const lineup = CHARACTERS.map(c => `
         <div class="full">${render({ who: c.id, expr: 'neutral', skin: SKIN, crop: 'full' })}</div>
         <figcaption>${c.name}</figcaption>
       </figure>`).join('');
+
+const KIDS = ['boy', 'girl', 'baby'];
+const poseRow = pose => CHARACTERS.map(c => {
+  const furn = c.id === 'baby' ? '' : (pose === 'sit' ? chair(KIDS.includes(c.id)) : mat());
+  return `
+      <figure class="pose-item">
+        <div class="pose-box"><svg viewBox="0 0 240 480" aria-hidden="true">${furn}</svg><div class="pose-fig">${render({ who: c.id, pose, expr: 'smile', skin: SKIN, crop: 'full' })}</div></div>
+        <figcaption>${c.name}</figcaption>
+      </figure>`;
+}).join('');
+
+const scenes = SCENES.map(sc => `
+    <figure class="scene">
+      <div class="scene-box">
+        <svg viewBox="0 0 640 440" aria-hidden="true">${sc.back}</svg>${sc.figs.map(([who, expr, pose, x, y]) => `
+        <div class="scene-fig" style="left: ${(x / 6.4).toFixed(3)}%; top: ${(y / 4.4).toFixed(3)}%">${render({ who, expr, pose, skin: SKIN, crop: 'full' })}</div>`).join('')}
+        <svg viewBox="0 0 640 440" aria-hidden="true">${sc.front}</svg>
+      </div>
+      <figcaption><b>${sc.title}</b> ${sc.note}</figcaption>
+    </figure>`).join('');
 
 const cards = CHARACTERS.map(c => `
     <section class="card" id="${c.id}">
@@ -109,6 +130,19 @@ const html = `<!doctype html>
   .expr .head { width: 100%; aspect-ratio: 156 / 184; }
   .expr figcaption { font-size: 13px; font-weight: 600; color: var(--muted); text-align: center; }
   svg { width: 100%; height: 100%; }
+  .pose-label { font-size: 17px; font-weight: 700; margin: 16px 0 8px; }
+  .pose-row { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 4px; background: #EAD5B8; border-radius: 18px; padding: 14px 10px 8px; }
+  @media (max-width: 900px) { .pose-row { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+  .pose-item { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .pose-box { position: relative; width: 100%; aspect-ratio: 1 / 2; }
+  .pose-box > svg, .pose-fig { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pose-item figcaption { font-size: 12px; font-weight: 600; text-align: center; }
+  .scenes { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 22px; }
+  .scene { margin: 0; }
+  .scene-box { position: relative; width: 100%; aspect-ratio: 640 / 440; border-radius: 18px; overflow: hidden; }
+  .scene-box > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .scene-fig { position: absolute; width: 23.4375%; height: 68.1818%; }
+  .scene figcaption { margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--muted); }
   footer { margin-top: 40px; font-size: 14px; color: var(--muted); }
 </style>
 </head>
@@ -131,6 +165,18 @@ const html = `<!doctype html>
 
   <h2 class="section">পুরো কাস্ট</h2>
   <div class="lineup">${lineup}
+  </div>
+
+  <h2 class="section">বসার ভঙ্গি</h2>
+  <p class="pose-label">চেয়ারে বসা (সোফা, খাট, খাবার টেবিলেও একই ভঙ্গি)</p>
+  <div class="pose-row">${poseRow('sit')}
+  </div>
+  <p class="pose-label">মেঝেতে মাদুরে বসা</p>
+  <div class="pose-row">${poseRow('floor')}
+  </div>
+
+  <h2 class="section">একসাথে বসা: দৃশ্যের নমুনা</h2>
+  <div class="scenes">${scenes}
   </div>
 
   <h2 class="section">প্রতিটা চরিত্র আর এক্সপ্রেশন</h2>
