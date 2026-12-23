@@ -23,7 +23,7 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..');
-const src = fs.readFileSync(path.join(root, 'src', 'Toon.dc.html'), 'utf8');
+const src = fs.readFileSync(path.join(root, 'src', 'Toon.dc.html'), 'utf8').replace(/\r\n/g, '\n'); // CRLF-safe (Windows git checkouts)
 const template = src.match(/<svg[\s\S]*<\/svg>/)[0];
 const classSrc = src.match(/class Component[\s\S]*?\n}\n/)[0];
 const propDefs = JSON.parse(src.match(/data-props='([^']*)'/)[1]);

@@ -4,7 +4,7 @@ Who each character is, how they are related, what they look like and what they a
 Read `AGENTS.md` first for the rules. Data version of this file: `characters.json`.
 
 > **What is decided and what is not.**
-> Decided by the channel owner: the cast list, the family structure, the look, colours, poses and expressions.
+> **Final (confirmed by the channel owner on 2026-12-24):** the cast list, the family structure, the look, colours, poses and expressions.
 > **Not decided yet:** names, personalities, voices, ages in numbers (except the children, 5-7) and any plot.
 > The "Typically used for" lines below are the *usual job of that person in a Bengali joint-family story*. They are starting suggestions, not fixed character traits. Do not treat them as canon, and do not invent permanent traits without asking the owner.
 

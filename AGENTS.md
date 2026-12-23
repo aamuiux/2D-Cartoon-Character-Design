@@ -25,13 +25,13 @@ Read it fully before generating anything. Companion files:
 - **How videos will be made:** animation is built **in code** (SVG, rendered to video). **Voice is the owner's own cloned voice in ElevenLabs**, plus music.
 - **Reference the owner gave:** a ~52 s vertical (720x1280) Bengali family-drama reel with flat characters, continuous music and narration/dialogue.
 
-## 2. Status: concept stage, nothing is "final"
+## 2. Status: character concept is FINAL (v3, confirmed by the owner on 2026-12-24)
 
-The design is at **v3 concept stage**. The owner reviews it step by step and says when something is final.
-Because of that:
+The look of the 13 characters, their colours, poses (including both seated arm styles) and the 9 expressions are **locked**. They went through several rounds of the owner's feedback and the owner has now declared the concept final.
+This means:
 
-1. **Do not redesign, rename or add characters on your own.** If you think something should change, say so and offer options; the owner decides.
-2. **Names, personalities, voices and plots are not decided** (they are `null` in `characters.json`). Do not invent permanent ones. If a story needs a name or a personality, ask the owner, or clearly mark your choice as a temporary suggestion.
+1. **Do not redesign, rename or add characters.** If you think something should change, say so and offer options; only the owner can reopen the design.
+2. **Names, personalities, voices and plots are not decided** (they are `null` in `characters.json`; the *look* is final, but these story-side details are still open). Do not invent permanent ones. If a story needs a name or a personality, ask the owner, or clearly mark your choice as a temporary suggestion.
 3. Things **not built yet**: lip-sync mouth shapes, hand poses, side/3-4 views and turnarounds, a baby held in the mother's lap, props sheet, painted backgrounds (only simple sample rooms exist). Do not pretend they exist. Ask the owner how to proceed if a video needs one.
 4. Aspect ratio (9:16 vs 16:9) is **not decided**. The owner's reference was vertical 9:16. Ask before committing.
 

@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..');
-const src = fs.readFileSync(path.join(root, 'src', 'Toon.dc.html'), 'utf8');
+const src = fs.readFileSync(path.join(root, 'src', 'Toon.dc.html'), 'utf8').replace(/\r\n/g, '\n'); // CRLF-safe (Windows git checkouts)
 const svgTemplate = src.match(/<svg[\s\S]*<\/svg>/)[0];
 const classSrc = src.match(/class Component[\s\S]*?\n}\n/)[0];
 
@@ -21,7 +21,7 @@ function render(props) {
 
 const { chair, mat, SCENES } = require('./furniture.js');
 const VERSION = 'v3';
-const DATE = '2026-12-18';
+const DATE = '2026-12-24';
 const SKIN = 'warm';
 
 const EXPRESSIONS = [
@@ -156,7 +156,7 @@ const html = `<!doctype html>
       <h1>Golpo Flicks · ক্যারেক্টার শিট</h1>
       <p>একটাই যৌথ পরিবার, সাথে আত্মীয় আর প্রতিবেশী · ${CHARACTERS.length}টা চরিত্র × ${EXPRESSIONS.length}টা এক্সপ্রেশন</p>
     </div>
-    <div class="meta">ভার্শন ${VERSION}<br>${DATE}<br>কনসেপ্ট, এখনও ফাইনাল না</div>
+    <div class="meta">ভার্শন ${VERSION}<br>${DATE}<br>কনসেপ্ট ফাইনাল</div>
   </header>
 
   <div class="rules">
